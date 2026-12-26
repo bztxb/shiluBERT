@@ -10,12 +10,6 @@
 - 任务类型：多标签文本分类；
 - 训练样本数：约27万。
 
-### 许可与上游署名
-
-本模型采用 [Apache License 2.0](LICENSE)。本项目基于 [Jihuai/bert-ancient-chinese](https://huggingface.co/Jihuai/bert-ancient-chinese)（Apache 2.0）进行进一步预训练及多标签分类微调。上游研究署名：[Pengyu Wang 和 Zhichen Ren（2022）](https://aclanthology.org/2022.lt4hala-1.25/)。
-
-训练数据和其他第三方材料仍适用其各自权利与许可；本次更新不影响此前已有效授予的许可。
-
 ### 评估指标
 
 | 指标 | 数值 |
@@ -40,12 +34,6 @@ This model performs multi-label classification inference on texts of VERITABLE R
 - Training data source: [VERITABLE RECORDS of the JOSEON DYNASTY](https://sillok.history.go.kr).
 - Task type: multi-label text classification.
 - Number of training samples: approximately 0.27 million.
-
-### License and Upstream Attribution
-
-This model is released under the [Apache License 2.0](LICENSE). It is further pretrained and fine-tuned for multi-label text classification from [Jihuai/bert-ancient-chinese](https://huggingface.co/Jihuai/bert-ancient-chinese), which is licensed under Apache 2.0. Upstream research credit: [Pengyu Wang and Zhichen Ren (2022)](https://aclanthology.org/2022.lt4hala-1.25/).
-
-Training data and other third-party materials remain subject to their respective rights and licenses. Previously granted licenses are unaffected by this update.
 
 ### Evaluation Metrics
 
