@@ -1,0 +1,17 @@
+shiluBERT — Upstream Attribution / 上游署名
+
+Upstream model: Jihuai/bert-ancient-chinese
+https://huggingface.co/Jihuai/bert-ancient-chinese
+Upstream license: Apache License 2.0
+
+This model was further pretrained and fine-tuned for multi-label text classification.
+Upstream research credit:
+Pengyu Wang and Zhichen Ren (2022), The Uncertainty-based Retrieval Framework for Ancient Chinese CWS and POS.
+https://aclanthology.org/2022.lt4hala-1.25/
+
+本模型基于上述模型进行进一步预训练及多标签分类微调。
+训练数据来源 / Training data source: 朝鲜王朝实录 / Veritable Records of the Joseon Dynasty
+https://sillok.history.go.kr
+
+Training data and other third-party materials remain subject to their respective rights and licenses. Previously granted licenses are unaffected.
+训练数据及其他第三方材料仍适用其各自权利与许可；此前已有效授予的许可不受影响。
