@@ -1,8 +1,3 @@
----
-license: apache-2.0
-base_model: Jihuai/bert-ancient-chinese
----
-
 # 明实录与清实录多标签分类推理模型
 
 本模型用于对《明实录》和《清实录》文本进行多标签分类推理。基于[Jihuai/bert-ancient-chinese](https://huggingface.co/Jihuai/bert-ancient-chinese)进行任务微调，利用公开语料进行预训练，得到适合实录类型的预训练模型[shiluBERT](https://huggingface.co/bztxb/shiluBERT)。
