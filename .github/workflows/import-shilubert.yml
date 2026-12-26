@@ -1,0 +1,48 @@
+# User-approved one-time import; remove this workflow after the model is verified.
+name: Import shiluBERT snapshot
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/import-shilubert.yml"]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify exact public Hugging Face model
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install --local
+          curl --fail --location --retry 2 --silent --show-error --output '.gitattributes' 'https://huggingface.co/bztxb/shiluBERT/resolve/8bb34c2beb4f3f901598ebfd8ce911b17ace7b36/.gitattributes'
+          test "$(wc -c < '.gitattributes')" -eq 1572
+          printf '%s  %s\n' 'aebc14e7144e0c12f902d97790f5d779e77b8a073330d517df6bbd4502dfde7e' '.gitattributes' | sha256sum -c -
+          curl --fail --location --retry 2 --silent --show-error --output 'config.json' 'https://huggingface.co/bztxb/shiluBERT/resolve/8bb34c2beb4f3f901598ebfd8ce911b17ace7b36/config.json'
+          test "$(wc -c < 'config.json')" -eq 9424
+          printf '%s  %s\n' '5753d76bd015cfcb2ec6d37cad01b3f3445492bd62e81f1da40d601d4b6f2ee7' 'config.json' | sha256sum -c -
+          curl --fail --location --retry 2 --silent --show-error --output 'label_map.json' 'https://huggingface.co/bztxb/shiluBERT/resolve/8bb34c2beb4f3f901598ebfd8ce911b17ace7b36/label_map.json'
+          test "$(wc -c < 'label_map.json')" -eq 2889
+          printf '%s  %s\n' '36950f0111d2e358d6a18ca527309279cbc72ab2660a001459b80def659ffcb7' 'label_map.json' | sha256sum -c -
+          curl --fail --location --retry 2 --silent --show-error --output 'model.safetensors' 'https://huggingface.co/bztxb/shiluBERT/resolve/8bb34c2beb4f3f901598ebfd8ce911b17ace7b36/model.safetensors'
+          test "$(wc -c < 'model.safetensors')" -eq 462160648
+          printf '%s  %s\n' 'f4ccff14c7aa1f762b804988d54ab7a2382853e1a96d91cc78286d734554618d' 'model.safetensors' | sha256sum -c -
+          curl --fail --location --retry 2 --silent --show-error --output 'README.md' 'https://huggingface.co/bztxb/shiluBERT/resolve/8bb34c2beb4f3f901598ebfd8ce911b17ace7b36/README.md'
+          test "$(wc -c < 'README.md')" -eq 1898
+          printf '%s  %s\n' 'ccf87eb29f5e4a24c255323b14c520ae0550738c0e3e1a1ce0eb9eba0c82e81d' 'README.md' | sha256sum -c -
+          curl --fail --location --retry 2 --silent --show-error --output 'tokenizer.json' 'https://huggingface.co/bztxb/shiluBERT/resolve/8bb34c2beb4f3f901598ebfd8ce911b17ace7b36/tokenizer.json'
+          test "$(wc -c < 'tokenizer.json')" -eq 780777
+          printf '%s  %s\n' '8507630c02183c8b3cfe8384127a16552b2500887078a41ebd7fb6fa3709fe84' 'tokenizer.json' | sha256sum -c -
+          curl --fail --location --retry 2 --silent --show-error --output '用法示例.jpg' 'https://huggingface.co/bztxb/shiluBERT/resolve/8bb34c2beb4f3f901598ebfd8ce911b17ace7b36/%E7%94%A8%E6%B3%95%E7%A4%BA%E4%BE%8B.jpg'
+          test "$(wc -c < '用法示例.jpg')" -eq 244467
+          printf '%s  %s\n' 'b7ce92acb5164c2db1a9b2b7e0c263283fa8438aa24ff01a6008ca07cf8db80c' '用法示例.jpg' | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.autocrlf false
+          git add -- .gitattributes README.md config.json label_map.json model.safetensors tokenizer.json '用法示例.jpg'
+          git show :model.safetensors | grep -qx 'oid sha256:f4ccff14c7aa1f762b804988d54ab7a2382853e1a96d91cc78286d734554618d'
+          git lfs ls-files -l
+          git commit -m "Import current shiluBERT model from Hugging Face"
+          git push origin main
